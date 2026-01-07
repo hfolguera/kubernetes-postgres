@@ -2,7 +2,7 @@
 
 Repository to deploy a PostgreSQL database on Kubernetes cluster
 
-# Generate the mysql root password
+# Generate the root password
 ```
 kubectl create secret generic postgres-pass --from-literal=password=<PASSWORD> -n postgres
 ```
