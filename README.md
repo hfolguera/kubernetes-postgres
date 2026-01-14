@@ -14,3 +14,10 @@ Execute the following commands to connect to the PostgreSQL instance:
 CREATE USER username PASSWORD <PASSWORD>;
 CREATE DATABASE database OWNER=username;
 ```
+
+# Restore
+To restore a PostgreSQL database, run the following command:
+```
+POD=`kubectl get pod -n postgres -o jsonpath='{.items[0].metadata.name}'`
+kubectl exec -i ${POD} -n postgres -- psql -U postgres <DB_NAME> < /nfs/homelab/backup/postgres/<DUMPFILE>
+```
