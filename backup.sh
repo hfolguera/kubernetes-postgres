@@ -14,7 +14,7 @@ POD=`kubectl get pod -n $NS -o jsonpath='{.items[0].metadata.name}'`
 echo "[DEBUG] POD: $POD"
 
 #DATABASES=`kubectl exec -i -n $NS $POD -- /usr/bin/mysql -u root --password=${PASS} -e "SHOW DATABASES;" | grep -v "+-" | grep -v Database | grep -v information_schema | grep -v performance_schema | grep -v Warning | awk '{print $1}'`
-DATABASES=`kubectl exec -i -n $NS $POD -- psql -U postgres -l -t -A | grep -v BPOSTGRES_DB | grep -v template | grep -v CTc | cut -d '|' -f 1`
+DATABASES=`kubectl exec -i -n $NS $POD -- psql -U postgres -l -t -A | grep -v template0 | grep -v CTc | cut -d '|' -f 1`
 if [ $? -eq 0 ]
 then
     echo -e "[DEBUG] DATABASES:\n$DATABASES"
