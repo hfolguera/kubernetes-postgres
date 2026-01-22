@@ -11,6 +11,12 @@ kubectl create secret generic postgres-pass --from-literal=password=<PASSWORD> -
 Once the PostgreSQL instance is deployed, databases and users must have to be created manually.
 Execute the following commands to connect to the PostgreSQL instance:
 ```
+POD=`kubectl get pod -n postgres -o jsonpath='{.items[0].metadata.name}'`
+kubectl exec -i ${POD} -n postgres -- psql -U postgres
+```
+
+Execute the following commands to create a database:
+```
 CREATE USER username PASSWORD <PASSWORD>;
 CREATE DATABASE database OWNER=username;
 ```
