@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres16-pgvector
+  namespace: postgres
+  labels:
+    app: postgres16-pgvector
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: postgres16-pgvector
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: postgres16-pgvector
+    spec:
+      containers:
+      - image: pgvector/pgvector:pg16
+        name: postgres16-pgvector
+        env:
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-pass
+              key: password
+        - name: POSTGRES_USER
+          value: postgres
+        ports:
+        - containerPort: 5432
+          name: postgres
+        volumeMounts:
+        - name: postgres16-pgvector-persistent-storage
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: postgres16-pgvector-persistent-storage
+        persistentVolumeClaim:
+          claimName: postgres16-pgvector-pv-claim

@@ -28,3 +28,17 @@ spec:
     targetPort: 5432
   selector:
     app: postgres
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres16-pgvector
+  namespace: postgres
+  labels:
+    app: postgres16-pgvector
+spec:
+  ports:
+    - port: 5432
+  selector:
+    app: postgres16-pgvector
+  clusterIP: None
